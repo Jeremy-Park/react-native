@@ -1,8 +1,9 @@
 import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 
-// This creates the bottom tab navigation (like iOS native apps)
-// Each Tabs.Screen corresponds to a file in this directory
+// This creates the bottom tab navigation with 2 tabs:
+// - Projects: A list of all mini-app projects
+// - Settings: App settings and preferences
 export default function TabLayout() {
   return (
     <Tabs
@@ -21,63 +22,9 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Counter',
+          title: 'Projects',
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="add-circle-outline" size={size} color={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="colors"
-        options={{
-          title: 'Colors',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="color-palette-outline" size={size} color={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="notes"
-        options={{
-          title: 'Notes',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="document-text-outline" size={size} color={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="dice"
-        options={{
-          title: 'Dice',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="dice-outline" size={size} color={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="magic8ball"
-        options={{
-          title: '8-Ball',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="help-circle-outline" size={size} color={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="flashlight"
-        options={{
-          title: 'Flashlight',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="flashlight-outline" size={size} color={color} />
-          ),
-        }}
-      />
-      <Tabs.Screen
-        name="timer"
-        options={{
-          title: 'Timer',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="timer-outline" size={size} color={color} />
+            <Ionicons name="grid-outline" size={size} color={color} />
           ),
         }}
       />

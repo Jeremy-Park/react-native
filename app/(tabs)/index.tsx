@@ -1,113 +1,145 @@
-import { useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView } from 'react-native';
+import { useRouter } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 
-// LEARNING NOTE: This is just like React useState!
-// The difference is we use React Native components instead of HTML:
-// - <View> instead of <div>
-// - <Text> instead of <p> or <span>
-// - <TouchableOpacity> instead of <button>
+// LEARNING NOTE: This demonstrates how to navigate between screens
+// useRouter() is similar to Next.js useRouter() hook
+// router.push() navigates to a new screen (like clicking a link)
 
-export default function CounterScreen() {
-  const [count, setCount] = useState(0);
+// Define all our mini-app projects
+const projects = [
+  {
+    id: 'counter',
+    title: 'Counter',
+    description: 'Learn React Native basics with state',
+    icon: 'add-circle-outline' as const,
+    color: '#007AFF',
+    route: '/projects/counter',
+  },
+  {
+    id: 'colors',
+    title: 'Random Colors',
+    description: 'Generate random colors with tap gestures',
+    icon: 'color-palette-outline' as const,
+    color: '#FF9500',
+    route: '/projects/colors',
+  },
+  {
+    id: 'notes',
+    title: 'Quick Notes',
+    description: 'Simple note-taking with AsyncStorage',
+    icon: 'document-text-outline' as const,
+    color: '#FFCC00',
+    route: '/projects/notes',
+  },
+  {
+    id: 'dice',
+    title: 'Dice Roller',
+    description: 'Roll dice with shake gestures and animations',
+    icon: 'dice-outline' as const,
+    color: '#34C759',
+    route: '/projects/dice',
+  },
+  {
+    id: 'magic8ball',
+    title: 'Magic 8-Ball',
+    description: 'Shake for fortune telling',
+    icon: 'help-circle-outline' as const,
+    color: '#5856D6',
+    route: '/projects/magic8ball',
+  },
+  {
+    id: 'flashlight',
+    title: 'Flashlight',
+    description: 'Control your device flashlight',
+    icon: 'flashlight-outline' as const,
+    color: '#FF2D55',
+    route: '/projects/flashlight',
+  },
+  {
+    id: 'timer',
+    title: 'Timer',
+    description: 'Stopwatch and countdown timer',
+    icon: 'timer-outline' as const,
+    color: '#5AC8FA',
+    route: '/projects/timer',
+  },
+];
+
+export default function ProjectsScreen() {
+  const router = useRouter();
 
   return (
-    <View style={styles.container}>
-      {/* In React Native, all text MUST be inside <Text> components */}
-      <Text style={styles.title}>Counter</Text>
-      <Text style={styles.description}>Tap the buttons to change the count</Text>
-
-      <View style={styles.counterContainer}>
-        <Text style={styles.counterText}>{count}</Text>
+    <ScrollView style={styles.container}>
+      <View style={styles.header}>
+        <Text style={styles.title}>Projects</Text>
+        <Text style={styles.subtitle}>Tap a project to open it</Text>
       </View>
 
-      <View style={styles.buttonRow}>
-        {/* TouchableOpacity is like a button that fades when pressed */}
-        <TouchableOpacity
-          style={[styles.button, styles.decrementButton]}
-          onPress={() => setCount(count - 1)}
-        >
-          <Text style={styles.buttonText}>-</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={[styles.button, styles.resetButton]}
-          onPress={() => setCount(0)}
-        >
-          <Text style={styles.buttonText}>Reset</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={[styles.button, styles.incrementButton]}
-          onPress={() => setCount(count + 1)}
-        >
-          <Text style={styles.buttonText}>+</Text>
-        </TouchableOpacity>
+      <View style={styles.projectGrid}>
+        {projects.map((project) => (
+          <TouchableOpacity
+            key={project.id}
+            style={styles.projectCard}
+            onPress={() => router.push(project.route)}
+            activeOpacity={0.7}
+          >
+            <View style={[styles.iconContainer, { backgroundColor: project.color }]}>
+              <Ionicons name={project.icon} size={32} color="#fff" />
+            </View>
+            <Text style={styles.projectTitle}>{project.title}</Text>
+            <Text style={styles.projectDescription}>{project.description}</Text>
+          </TouchableOpacity>
+        ))}
       </View>
-    </View>
+    </ScrollView>
   );
 }
 
-// LEARNING NOTE: StyleSheet.create() is like CSS-in-JS
-// - No className, instead use the style prop
-// - Uses camelCase instead of kebab-case (backgroundColor, not background-color)
-// - Everything is flexbox by default!
-// - Numbers are in dp (density-independent pixels), no need for 'px'
 const styles = StyleSheet.create({
   container: {
-    flex: 1, // Takes full screen (like height: 100vh)
+    flex: 1,
     backgroundColor: '#fff',
-    alignItems: 'center', // Centers horizontally (flexbox)
-    justifyContent: 'center', // Centers vertically (flexbox)
+  },
+  header: {
     padding: 20,
+    paddingTop: 10,
   },
   title: {
     fontSize: 34,
     fontWeight: 'bold',
-    marginBottom: 8,
+    marginBottom: 4,
   },
-  description: {
+  subtitle: {
     fontSize: 17,
     color: '#8E8E93',
-    marginBottom: 40,
-    textAlign: 'center',
   },
-  counterContainer: {
-    width: 200,
-    height: 200,
-    borderRadius: 100,
-    backgroundColor: '#F2F2F7',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 40,
-  },
-  counterText: {
-    fontSize: 72,
-    fontWeight: 'bold',
-    color: '#007AFF',
-  },
-  buttonRow: {
-    flexDirection: 'row', // Arrange children horizontally (default is vertical)
+  projectGrid: {
+    padding: 12,
     gap: 12,
   },
-  button: {
-    paddingVertical: 16,
-    paddingHorizontal: 24,
-    borderRadius: 12,
-    minWidth: 80,
+  projectCard: {
+    backgroundColor: '#F2F2F7',
+    borderRadius: 16,
+    padding: 20,
+    marginBottom: 4,
+  },
+  iconContainer: {
+    width: 60,
+    height: 60,
+    borderRadius: 30,
     alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 12,
   },
-  decrementButton: {
-    backgroundColor: '#FF3B30', // iOS red
-  },
-  resetButton: {
-    backgroundColor: '#8E8E93', // iOS gray
-  },
-  incrementButton: {
-    backgroundColor: '#34C759', // iOS green
-  },
-  buttonText: {
-    color: '#fff',
+  projectTitle: {
     fontSize: 20,
     fontWeight: '600',
+    marginBottom: 4,
+  },
+  projectDescription: {
+    fontSize: 15,
+    color: '#8E8E93',
+    lineHeight: 20,
   },
 });
